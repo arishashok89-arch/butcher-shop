@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fresh Meat | Premium Butcher Shop</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- AOS -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --maroon:#650f25;
+ --olive:#59652d;
+ --yellow:#f3c642;
+ --cream:#fff8e8;
+ --dark:#29251f;
+}
+
+* {box-sizing:border-box;}
+
+body {
+ font-family:'Poppins',sans-serif;
+ margin:0;
+ background:var(--cream);
+ color:var(--dark);
+}
+
+.navbar {
+ background:var(--maroon);
+ padding:15px;
+}
+
+.navbar-brand {
+ color:var(--yellow)!important;
+ font-size:27px;
+ font-weight:800;
+}
+
+.nav-link {
+ color:white!important;
+ font-weight:600;
+ margin:0 7px;
+ transition:.3s;
+}
+
+.nav-link:hover,.nav-link.active {
+ color:var(--yellow)!important;
+}
+
+.hero {
+ min-height:570px;
+ background:linear-gradient(90deg,rgba(50,0,15,.85),rgba(50,0,15,.3)),
+ url('data:image/webp;base64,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');
+ background-size:cover;
+ background-position:center;
+ display:flex;
+ align-items:center;
+ color:white;
+ padding:80px 8%;
+}
+
+.hero h1 {
+ font-size:60px;
+ font-weight:800;
+}
+
+.hero span {color:var(--yellow);}
+
+.btn-main {
+ background:var(--yellow);
+ color:var(--maroon);
+ border:none;
+ padding:13px 28px;
+ font-weight:700;
+ border-radius:30px;
+ text-decoration:none;
+ display:inline-block;
+}
+
+.btn-main:hover {
+ background:white;
+ color:var(--maroon);
+}
+
+section {padding:75px 0;}
+
+.section-title {
+ color:var(--maroon);
+ font-weight:800;
+ text-align:center;
+ margin-bottom:35px;
+}
+
+.page {display:none;}
+.page.active {display:block;}
+
+.product-card {
+ background:white;
+ border-radius:18px;
+ overflow:hidden;
+ box-shadow:0 5px 20px #00000012;
+ transition:.4s;
+ height:100%;
+}
+
+.product-card:hover {
+ transform:translateY(-10px);
+ box-shadow:0 12px 25px #00000025;
+}
+
+.product-card img {
+ width:100%;
+ height:220px;
+ object-fit:cover;
+}
+
+.product-card .card-body {padding:22px;}
+
+.price {
+ color:var(--maroon);
+ font-size:22px;
+ font-weight:800;
+}
+
+.circle-img {
+ width:180px;
+ height:180px;
+ border-radius:50%;
+ object-fit:cover;
+ border:7px solid var(--yellow);
+}
+
+.square-img {
+ width:100%;
+ height:230px;
+ object-fit:cover;
+ border-radius:15px 50px 15px 50px;
+}
+
+.oval-img {
+ width:100%;
+ height:230px;
+ object-fit:cover;
+ border-radius:50%;
+}
+
+.offer {
+ background:var(--olive);
+ color:white;
+ border-radius:20px;
+ padding:30px;
+ text-align:center;
+}
+
+.offer h2 {color:var(--yellow);}
+
+.info-box {
+ padding:25px;
+ background:white;
+ border-left:5px solid var(--olive);
+ border-radius:12px;
+ height:100%;
+}
+
+table {
+ background:white;
+}
+
+.table thead {
+ background:var(--maroon);
+ color:white;
+}
+
+.gallery-img {
+ width:100%;
+ height:240px;
+ object-fit:cover;
+ border-radius:20px;
+ transition:.4s;
+}
+
+.gallery-img:hover {
+ transform:scale(1.04);
+}
+
+.form-control {
+ padding:13px;
+ border-radius:10px;
+}
+
+.contact-form {
+ background:white;
+ padding:30px;
+ border-radius:20px;
+ box-shadow:0 5px 20px #00000012;
+}
+
+footer {
+ background:var(--maroon);
+ color:white;
+ padding:45px 0 15px;
+}
+
+footer h3 {color:var(--yellow);}
+
+footer a {
+ color:white;
+ text-decoration:none;
+}
+
+footer a:hover {color:var(--yellow);}
+
+@media(max-width:768px) {
+ .hero h1 {font-size:39px;}
+ .hero {min-height:450px;}
+ section {padding:50px 15px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<div class="container">
+
+<a class="navbar-brand" href="#home">🥩 FRESH MEAT</a>
+
+<button class="navbar-toggler" type="button"
+data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+<li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+<li class="nav-item"><a class="nav-link" href="#offers">Offers</a></li>
+<li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HOME PAGE -->
+<div class="page active" id="home">
+
+<div class="hero">
+<div data-aos="fade-right">
+<h1>Fresh Meat,<br><span>Fresh Taste!</span></h1>
+<p class="fs-5 mt-3">Quality meat, fresh cuts and delicious taste.<br>
+Your trusted neighbourhood butcher shop.</p>
+<a href="#products" class="btn-main mt-3">Explore Products</a>
+<a href="#contact" class="btn btn-outline-light rounded-pill mt-3 ms-2 p-3">Contact Us</a>
+</div>
+</div>
+
+<section>
+<div class="container">
+<h2 class="section-title" data-aos="fade-up">Welcome to Fresh Meat</h2>
+<div class="row align-items-center g-4">
+<div class="col-md-6" data-aos="fade-right">
+<img class="img-fluid rounded-5"
+src="https://maindish.in/wp-content/uploads/2021/06/Pork-Sausages-6-pcs.webp">
+</div>
+<div class="col-md-6" data-aos="fade-left">
+<h3 class="text-success fw-bold">Freshness You Can Trust</h3>
+<p>Fresh Meat provides quality chicken, mutton, beef and seafood with careful preparation and excellent customer service.</p>
+<ul>
+<li>Freshly prepared products</li>
+<li>Quality-focused selection</li>
+<li>Clean cutting and packing</li>
+<li>Friendly customer service</li>
+<li>Convenient ordering</li>
+</ul>
+<a href="#about" class="btn-main">Know More</a>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background:#f2e8d1">
+<div class="container">
+<h2 class="section-title">Our Popular Categories</h2>
+<div class="row text-center g-4">
+
+<div class="col-md-4" data-aos="zoom-in">
+<img class="circle-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5NuZIM2UCFxB7RGBDgm91w1D1CbddhOWmPFZG3oNZ8A&s=10">
+<h4 class="mt-3">Fresh Chicken</h4>
+</div>
+
+<div class="col-md-4" data-aos="zoom-in">
+<img class="circle-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjRGpnC7jBfUN_-24oWUjX--65gLmFxbMh3njLzvfzzA&s=10">
+<h4 class="mt-3">Fresh Mutton</h4>
+</div>
+
+<div class="col-md-4" data-aos="zoom-in">
+<img class="circle-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTijKnsRz7TmRQnsIn1wCv3tvNY4J-O4fIqsseXNMl1oA&s=10">
+<h4 class="mt-3">Fresh Beef</h4>
+</div>
+
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="offer" data-aos="flip-up">
+<h2>Special Weekend Offer!</h2>
+<h3>Get 10% OFF</h3>
+<p>On selected fresh meat products.</p>
+<a href="#offers" class="btn-main">View Offers</a>
+</div>
+</div>
+</section>
+</div>
+
+<!-- ABOUT PAGE -->
+<div class="page" id="about">
+<section>
+<div class="container">
+<h2 class="section-title">About Fresh Meat</h2>
+<div class="row align-items-center g-5">
+<div class="col-md-6" data-aos="fade-right">
+<img class="img-fluid rounded-5"
+src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmyiFWDTCOq71VZcOWYxoEOAKbfmfFGrPhh83T5PtAYA&s=10">
+</div>
+<div class="col-md-6" data-aos="fade-left">
+<h2 class="text-success">Our Story</h2>
+<p>Fresh Meat is a butcher shop focused on providing quality meat and a convenient shopping experience for families and food lovers.</p>
+<p>We believe that good food starts with carefully selected ingredients, hygienic handling and excellent service.</p>
+<h4>Our Mission</h4>
+<p>To deliver fresh, quality meat at fair prices.</p>
+<h4>Our Vision</h4>
+<p>To become a trusted local destination for fresh meat products.</p>
+</div>
+</div>
+
+<div class="row g-4 mt-4">
+<div class="col-md-4"><div class="info-box"><h4>🥩 Quality</h4><p>Carefully selected meat products.</p></div></div>
+<div class="col-md-4"><div class="info-box"><h4>🌿 Freshness</h4><p>Proper storage and handling.</p></div></div>
+<div class="col-md-4"><div class="info-box"><h4>⭐ Service</h4><p>Friendly and reliable service.</p></div></div>
+</div>
+</div>
+</section>
+</div>
+
+<!-- PRODUCTS PAGE -->
+<div class="page" id="products">
+<section>
+<div class="container">
+<h2 class="section-title">Our Fresh Meat Products</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4" data-aos="fade-up">
+<div class="product-card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdufP3YSlcocQeOT5qwl_A__xBS27kep53aAaiKtlB7g&s=10">
+<div class="card-body">
+<h4>Fresh Chicken</h4>
+<p>Fresh chicken cuts for everyday cooking.</p>
+<div class="price">₹220 / kg</div>
+<a href="#contact" class="btn-main mt-3">Order Now</a>
+</div></div></div>
+
+<div class="col-md-4" data-aos="fade-up">
+<div class="product-card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlSYTCBdYfpLk7_lPYAFP1pQYBwdmD41KopvVacNMsfw&s=10">
+<div class="card-body">
+<h4>Fresh Mutton</h4>
+<p>Quality mutton for delicious dishes.</p>
+<div class="price">₹850 / kg</div>
+<a href="#contact" class="btn-main mt-3">Order Now</a>
+</div></div></div>
+
+<div class="col-md-4" data-aos="fade-up">
+<div class="product-card">
+<img src="https://melissaknorris.com/wp-content/uploads/2020/08/butchering-a-cow-feature-1.jpg">
+<div class="card-body">
+<h4>Fresh Beef</h4>
+<p>Selected beef cuts for different recipes.</p>
+<div class="price">₹400 / kg</div>
+<a href="#contact" class="btn-main mt-3">Order Now</a>
+</div></div></div>
+
+<div class="col-md-4" data-aos="fade-up">
+<div class="product-card">
+<img src="https://assets.tendercuts.in/product/C/H/594e4559-f6b7-417d-9aac-d0643b5711d3.jpg">
+<div class="card-body">
+<h4>Chicken Breast</h4>
+<p>Boneless chicken breast portions.</p>
+<div class="price">₹320 / kg</div>
+<a href="#contact" class="btn-main mt-3">Order Now</a>
+</div></div></div>
+
+<div class="col-md-4" data-aos="fade-up">
+<div class="product-card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRriHcwKej7xTyPbtiSq3k2vy5X3limy0dHoYM-RuwXBA&s=10">
+<div class="card-body">
+<h4>Chicken Wings</h4>
+<p>Perfect for grilling and frying.</p>
+<div class="price">₹260 / kg</div>
+<a href="#contact" class="btn-main mt-3">Order Now</a>
+</div></div></div>
+
+<div class="col-md-4" data-aos="fade-up">
+<div class="product-card">
+<img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_960,w_960//InstamartAssets/mutton_chop.webp">
+<div class="card-body">
+<h4>Mutton Chops</h4>
+<p>Selected chops for special meals.</p>
+<div class="price">₹950 / kg</div>
+<a href="#contact" class="btn-main mt-3">Order Now</a>
+</div></div></div>
+
+</div>
+
+<h2 class="section-title mt-5">Product Price List</h2>
+<div class="table-responsive">
+<table class="table table-bordered table-striped text-center">
+<thead>
+<tr><th>S.No</th><th>Product</th><th>Category</th><th>Unit</th><th>Price</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>Fresh Chicken</td><td>Poultry</td><td>1 KG</td><td>₹220</td></tr>
+<tr><td>2</td><td>Fresh Mutton</td><td>Red Meat</td><td>1 KG</td><td>₹850</td></tr>
+<tr><td>3</td><td>Fresh Beef</td><td>Red Meat</td><td>1 KG</td><td>₹400</td></tr>
+<tr><td>4</td><td>Chicken Breast</td><td>Poultry</td><td>1 KG</td><td>₹320</td></tr>
+<tr><td>5</td><td>Chicken Wings</td><td>Poultry</td><td>1 KG</td><td>₹260</td></tr>
+<tr><td>6</td><td>Mutton Chops</td><td>Red Meat</td><td>1 KG</td><td>₹950</td></tr>
+</tbody>
+</table>
+</div>
+<p class="text-muted">Sample prices only. Actual prices depend on availability and local market rates.</p>
+</div>
+</section>
+</div>
+
+<!-- SERVICES PAGE -->
+<div class="page" id="services">
+<section>
+<div class="container">
+<h2 class="section-title">Our Services</h2>
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="info-box text-center" data-aos="zoom-in">
+<h1>🔪</h1><h4>Custom Cutting</h4>
+<p>Meat cut according to customer requirements.</p>
+</div></div>
+
+<div class="col-md-4">
+<div class="info-box text-center" data-aos="zoom-in">
+<h1>📦</h1><h4>Safe Packing</h4>
+<p>Careful packaging for convenient transportation.</p>
+</div></div>
+
+<div class="col-md-4">
+<div class="info-box text-center" data-aos="zoom-in">
+<h1>🚚</h1><h4>Home Delivery</h4>
+<p>Delivery service in selected nearby areas.</p>
+</div></div>
+
+<div class="col-md-4">
+<div class="info-box text-center" data-aos="zoom-in">
+<h1>🛒</h1><h4>Bulk Orders</h4>
+<p>Orders for functions and family gatherings.</p>
+</div></div>
+
+<div class="col-md-4">
+<div class="info-box text-center" data-aos="zoom-in">
+<h1>🥩</h1><h4>Fresh Cuts</h4>
+<p>Different cuts to suit your recipes.</p>
+</div></div>
+
+<div class="col-md-4">
+<div class="info-box text-center" data-aos="zoom-in">
+<h1>☎️</h1><h4>Customer Support</h4>
+<p>Contact us for product and order enquiries.</p>
+</div></div>
+
+</div>
+</div>
+</section>
+</div>
+
+<!-- OFFERS PAGE -->
+<div class="page" id="offers">
+<section>
+<div class="container">
+<h2 class="section-title">Special Offers & Discounts</h2>
+
+<div class="row g-4">
+<div class="col-md-4">
+<div class="offer">
+<h2>10% OFF</h2>
+<h4>Chicken Products</h4>
+<p>On selected chicken purchases.</p>
+</div></div>
+
+<div class="col-md-4">
+<div class="offer">
+<h2>15% OFF</h2>
+<h4>Family Pack</h4>
+<p>On selected family meat packs.</p>
+</div></div>
+
+<div class="col-md-4">
+<div class="offer">
+<h2>FREE</h2>
+<h4>Basic Cutting</h4>
+<p>Free basic cutting on eligible orders.</p>
+</div></div>
+</div>
+
+<h2 class="section-title mt-5">Weekly Special Menu</h2>
+<div class="table-responsive">
+<table class="table table-bordered table-hover text-center">
+<thead><tr><th>Day</th><th>Special Product</th><th>Offer</th></tr></thead>
+<tbody>
+<tr><td>Monday</td><td>Fresh Chicken</td><td>10% Discount</td></tr>
+<tr><td>Tuesday</td><td>Fresh Mutton</td><td>Special Price</td></tr>
+<tr><td>Wednesday</td><td>Chicken Breast</td><td>Free Cutting</td></tr>
+<tr><td>Thursday</td><td>Fresh Beef</td><td>Selected Offer</td></tr>
+<tr><td>Friday</td><td>Family Pack</td><td>15% Discount</td></tr>
+<tr><td>Saturday</td><td>Mixed Meat Pack</td><td>Special Offer</td></tr>
+</tbody>
+</table>
+</div>
+<p class="text-muted">Offers shown are sample promotional content. Confirm current offers with the shop.</p>
+</div>
+</section>
+</div>
+
+<!-- GALLERY PAGE -->
+<div class="page" id="gallery">
+<section>
+<div class="container">
+<h2 class="section-title">Our Meat Gallery</h2>
+<div class="row g-4">
+
+<div class="col-md-4" data-aos="zoom-in">
+<img class="gallery-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQXNK49yi-gq57Rm6nAE44LV6WNoqE2z0FXh1cf8nQPA&s=10">
+<h5 class="text-center mt-2">Fresh Meat Selection</h5>
+</div>
+
+<div class="col-md-4" data-aos="zoom-in">
+<img class="gallery-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuMAFHT1A4YjRgIGsH7n5wcVW1OYRjzDQn6aFECiVPvw&s=10">
+<h5 class="text-center mt-2">Fresh Chicken</h5>
+</div>
+
+<div class="col-md-4" data-aos="zoom-in">
+<img class="gallery-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMQHVZZXVAGafQ2q6VsUqARn4e3hnSQE8EYzjDbtpuwA&s=10">
+<h5 class="text-center mt-2">Premium Meat</h5>
+</div>
+
+<div class="col-md-4" data-aos="zoom-in">
+<img class="gallery-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFq-rj5vrJFgVtjgW8wJ7gdsHnrRSnkV-7KzUDGxqiuA&s=10">
+<h5 class="text-center mt-2">Meat Cuts</h5>
+</div>
+
+<div class="col-md-4" data-aos="zoom-in">
+<img class="gallery-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQUCqCHn_siehJPvIiwV7ilg3y-MLfFQdSYa2Oikg5k-TC2nzcVSTowodo&s=10">
+<h5 class="text-center mt-2">Special Selection</h5>
+</div>
+
+<div class="col-md-4" data-aos="zoom-in">
+<img class="gallery-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLiXvExrqc5QpE_am77gckcITp7Xw4BuSOaCWA6Mlg0g&s=10">
+<h5 class="text-center mt-2">Quality Products</h5>
+</div>
+
+</div>
+</div>
+</section>
+</div>
+
+<!-- CONTACT PAGE -->
+<div class="page" id="contact">
+<section>
+<div class="container">
+<h2 class="section-title">Contact Fresh Meat</h2>
+
+<div class="row g-4">
+
+<div class="col-md-6">
+<div class="contact-form">
+<h3 class="text-success mb-4">Send Us Your Enquiry</h3>
+
+<form onsubmit="sendMessage(event)">
+<input class="form-control mb-3" id="name" placeholder="Your Name" required>
+<input class="form-control mb-3" id="phone" type="tel" placeholder="Phone Number" required>
+<input class="form-control mb-3" id="email" type="email" placeholder="Email Address">
+<select class="form-control mb-3" id="product">
+<option value="">Select Product</option>
+<option>Fresh Chicken</option>
+<option>Fresh Mutton</option>
+<option>Fresh Beef</option>
+<option>Chicken Breast</option>
+<option>Other</option>
+</select>
+<textarea class="form-control mb-3" id="message" rows="5" placeholder="Your Message"></textarea>
+<button class="btn-main" type="submit">Submit Enquiry</button>
+</form>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="info-box mb-3">
+<h4>📍 Shop Location</h4>
+<p>Fresh Meat, Puducherry, India</p>
+<h4>📞 Phone</h4>
+<p>+91 XXXXXXXXXX</p>
+<h4>✉️ Email</h4>
+<p>freshmeat@example.com</p>
+<h4>⏰ Opening Hours</h4>
+<p>Monday - Sunday: 8 AM - 9 PM</p>
+</div>
+
+<iframe
+src="https://www.google.com/maps?q=Puducherry,India&output=embed"
+width="100%" height="280"
+style="border:0;border-radius:15px"
+loading="lazy">
+</iframe>
+</div>
+
+</div>
+</div>
+</section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="row g-4">
+
+<div class="col-md-4">
+<h3>🥩 Fresh Meat</h3>
+<p>Freshness, quality and taste in every cut. Your trusted butcher shop.</p>
+</div>
+
+<div class="col-md-4">
+<h4 class="text-warning">Quick Links</h4>
+<p><a href="#home">Home</a></p>
+<p><a href="#about">About Us</a></p>
+<p><a href="#products">Products</a></p>
+<p><a href="#services">Services</a></p>
+<p><a href="#contact">Contact</a></p>
+</div>
+
+<div class="col-md-4">
+<h4 class="text-warning">Visit Us</h4>
+<p>📍 Puducherry, India</p>
+<p>📞 +91 XXXXXXXXXX</p>
+<p>🕒 8 AM - 9 PM</p>
+</div>
+
+</div>
+<hr>
+<p class="text-center mb-0">© 2026 Fresh Meat | All Rights Reserved</p>
+</div>
+</footer>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+AOS.init({
+ duration:1000,
+ once:true
+});
+
+// Separate page navigation
+function showPage() {
+ let page = location.hash.replace('#','') || 'home';
+
+ if(!document.getElementById(page)) {
+  page = 'home';
+ }
+
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
+
+ document.getElementById(page).classList.add('active');
+
+ document.querySelectorAll('.nav-link').forEach(link=>{
+  link.classList.toggle(
+   'active',
+   link.getAttribute('href') === '#' + page
+  );
+ });
+
+ window.scrollTo(0,0);
+
+ let menu = document.getElementById('menu');
+ if(menu.classList.contains('show')) {
+  bootstrap.Collapse.getOrCreateInstance(menu).hide();
+ }
+
+ AOS.refresh();
+}
+
+window.addEventListener('hashchange',showPage);
+window.addEventListener('DOMContentLoaded',showPage);
+
+// Contact form demo
+function sendMessage(event) {
+ event.preventDefault();
+
+ let name = document.getElementById('name').value;
+ let phone = document.getElementById('phone').value;
+ let product = document.getElementById('product').value;
+ let message = document.getElementById('message').value;
+
+ let text = `Hello Fresh Meat!
+Name: ${name}
+Phone: ${phone}
+Product: ${product}
+Message: ${message}`;
+
+ // Replace this number with the shop's WhatsApp number.
+ let whatsappNumber = "91XXXXXXXXXX";
+
+ if(whatsappNumber.includes("X")) {
+  alert("Please add your actual shop WhatsApp number in the code to enable ordering.");
+  return;
+ }
+
+ window.open(
+  "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(text),
+  "_blank"
+ );
+}
+</script>
+
+</body>
+</html>
